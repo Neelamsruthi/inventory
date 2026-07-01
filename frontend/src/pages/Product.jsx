@@ -186,7 +186,7 @@ const Product = () => {
                     }
                 });
 
-                toast.success("Product updated successfully");
+                toast.success("Product updated successfully.");
 
             } else {
 
