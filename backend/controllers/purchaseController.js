@@ -7,6 +7,7 @@ export const addPurchase = async (req, res) => {
 
         const {
             supplier,
+             purchaseDate,
             invoiceNumber,
             paymentStatus,
             products
@@ -73,6 +74,7 @@ export const addPurchase = async (req, res) => {
 
         const purchase = await Purchase.create({
             supplier,
+             purchaseDate,
             invoiceNumber,
             paymentStatus,
             totalAmount,

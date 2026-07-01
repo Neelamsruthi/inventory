@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
-import api from "../../api";
+import api from "../api/api";
 
 const Register = () => {
 
@@ -11,7 +11,8 @@ const Register = () => {
         name: "",
         email: "",
         password: "",
-        confirmPassword: ""
+        confirmPassword: "",
+        phone:""
     });
 
     const [loading, setLoading] = useState(false);
@@ -54,7 +55,8 @@ const Register = () => {
             const response = await api.post("/auth/register", {
                 name: formData.name,
                 email: formData.email,
-                password: formData.password
+                password: formData.password,
+                phone:formData.phone
             });
 
             toast.success(response.data.message);
@@ -153,6 +155,17 @@ const Register = () => {
                                         className="form-control"
                                         name="confirmPassword"
                                         value={formData.confirmPassword}
+                                        onChange={handleChange}
+                                    />
+                                     <label className="form-label">
+                                        Phone
+                                    </label>
+
+                                      <input
+                                        type="number"
+                                        className="form-control"
+                                        name="phone"
+                                        value={formData.phone}
                                         onChange={handleChange}
                                     />
 

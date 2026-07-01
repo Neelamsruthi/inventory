@@ -8,6 +8,7 @@ export const addSale = async (req, res) => {
 
         const {
             customer,
+            saleDate,
             invoiceNumber,
             paymentMethod,
             discount,
@@ -88,6 +89,7 @@ export const addSale = async (req, res) => {
             customer,
             invoiceNumber,
             paymentMethod,
+            saleDate,
             discount,
             totalAmount: finalAmount,
             products: saleItems

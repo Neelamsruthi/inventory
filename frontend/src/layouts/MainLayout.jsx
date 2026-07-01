@@ -1,20 +1,25 @@
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
+import { Outlet } from "react-router-dom";
 
-const MainLayout = ({ children }) => {
-    return (
-        <div className="d-flex">
-            <Sidebar />
+const MainLayout = () => {
+  return (
+    <div className="d-flex">
 
-            <div className="flex-grow-1 bg-light min-vh-100">
-                <Navbar />
+      <Sidebar />
 
-                <div className="container-fluid p-4">
-                    {children}
-                </div>
-            </div>
+      <div className="flex-grow-1 bg-light min-vh-100">
+
+        <Navbar />
+
+        <div className="container-fluid p-4">
+          <Outlet />
         </div>
-    );
+
+      </div>
+
+    </div>
+  );
 };
 
 export default MainLayout;

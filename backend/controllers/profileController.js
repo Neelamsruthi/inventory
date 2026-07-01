@@ -1,10 +1,10 @@
-import Admin from "../models/Admin.js";
-import bcrypt from "bcrypt";
+import User from "../models/User.js"
+import bcrypt from "bcryptjs";
 
 export const getProfile = async (req, res) => {
     try {
 
-        const admin = await Admin.findById(req.user.id).select("-password");
+        const admin = await User.findById(req.user.id).select("-password");
 
         if (!admin) {
             return res.status(404).json({
@@ -33,7 +33,7 @@ export const updateProfile = async (req, res) => {
 
         const { name, email } = req.body;
 
-        const admin = await Admin.findById(req.user.id);
+        const admin = await User.findById(req.user.id);
 
         if (!admin) {
             return res.status(404).json({
@@ -76,7 +76,7 @@ export const changePassword = async (req, res) => {
             newPassword
         } = req.body;
 
-        const admin = await Admin.findById(req.user.id);
+        const admin = await User.findById(req.user.id);
 
         if (!admin) {
             return res.status(404).json({

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import MainLayout from "../../layouts/MainLayout";
-import api from "../../api";
+import MainLayout from "../layouts/MainLayout"
+import api from "../api/api";
 import toast from "react-hot-toast";
 
 const Product = () => {
@@ -265,9 +265,8 @@ const Product = () => {
     };
     return (
 
-    <MainLayout>
 
-        <div className="d-flex justify-content-between align-items-center mb-3">
+        <><div className="d-flex justify-content-between align-items-center mb-3">
 
             <h3>Products</h3>
 
@@ -280,62 +279,55 @@ const Product = () => {
                 Add Product
             </button>
 
-        </div>
+        </div><div className="row mb-3">
 
-        <div className="row mb-3">
+                <div className="col-md-4">
 
-            <div className="col-md-4">
+                    <input
+                        type="text"
+                        className="form-control"
+                        placeholder="Search Product..."
+                        value={search}
+                        onChange={(e) => {
+                            setSearch(e.target.value);
+                            setPage(1);
+                        } } />
 
-                <input
-                    type="text"
-                    className="form-control"
-                    placeholder="Search Product..."
-                    value={search}
-                    onChange={(e) => {
-                        setSearch(e.target.value);
-                        setPage(1);
-                    }}
-                />
+                </div>
 
-            </div>
+            </div><div className="table-responsive">
 
-        </div>
+                <table className="table table-bordered table-striped">
 
-        <div className="table-responsive">
+                    <thead className="table-dark">
 
-            <table className="table table-bordered table-striped">
+                        <tr>
 
-                <thead className="table-dark">
+                            <th>#</th>
 
-                    <tr>
+                            <th>Image</th>
 
-                        <th>#</th>
+                            <th>Name</th>
 
-                        <th>Image</th>
+                            <th>Code</th>
 
-                        <th>Name</th>
+                            <th>Category</th>
 
-                        <th>Code</th>
+                            <th>Purchase</th>
 
-                        <th>Category</th>
+                            <th>Selling</th>
 
-                        <th>Purchase</th>
+                            <th>Stock</th>
 
-                        <th>Selling</th>
+                            <th>Actions</th>
 
-                        <th>Stock</th>
+                        </tr>
 
-                        <th>Actions</th>
+                    </thead>
 
-                    </tr>
+                    <tbody>
 
-                </thead>
-
-                <tbody>
-
-                    {
-
-                        loading ?
+                        {loading ?
 
                             <tr>
 
@@ -375,23 +367,20 @@ const Product = () => {
 
                                         <td>
 
-                                            {
-                                                product.image ?
+                                            {product.image ?
 
-                                                    <img
-                                                        src={`http://localhost:5000/uploads/${product.image}`}
-                                                        width="60"
-                                                        height="60"
-                                                        alt=""
-                                                        style={{
-                                                            objectFit: "cover"
-                                                        }}
-                                                    />
+                                                <img
+                                                    src={`http://localhost:5000/uploads/${product.image}`}
+                                                    width="60"
+                                                    height="60"
+                                                    alt=""
+                                                    style={{
+                                                        objectFit: "cover"
+                                                    }} />
 
-                                                    :
+                                                :
 
-                                                    "No Image"
-                                            }
+                                                "No Image"}
 
                                         </td>
 
@@ -441,157 +430,145 @@ const Product = () => {
 
                                     </tr>
 
-                                ))
+                                ))}
 
-                    }
+                    </tbody>
 
-                </tbody>
+                </table>
 
-            </table>
+            </div><div className="d-flex justify-content-center align-items-center mt-3">
 
-        </div>
+                <button
+                    className="btn btn-secondary me-2"
+                    disabled={page === 1}
+                    onClick={() => setPage(page - 1)}
+                >
+                    Previous
+                </button>
 
-        <div className="d-flex justify-content-center align-items-center mt-3">
+                <span>
+                    Page {page} of {totalPages}
+                </span>
 
-            <button
-                className="btn btn-secondary me-2"
-                disabled={page === 1}
-                onClick={() => setPage(page - 1)}
+                <button
+                    className="btn btn-secondary ms-2"
+                    disabled={page === totalPages}
+                    onClick={() => setPage(page + 1)}
+                >
+                    Next
+                </button>
+
+            </div><div
+                className="modal fade"
+                id="productModal"
+                tabIndex="-1"
             >
-                Previous
-            </button>
+                <div className="modal-dialog modal-lg">
 
-            <span>
-                Page {page} of {totalPages}
-            </span>
+                    <div className="modal-content">
 
-            <button
-                className="btn btn-secondary ms-2"
-                disabled={page === totalPages}
-                onClick={() => setPage(page + 1)}
-            >
-                Next
-            </button>
+                        <form onSubmit={handleSubmit}>
 
-        </div>
-                <div
-            className="modal fade"
-            id="productModal"
-            tabIndex="-1"
-        >
-            <div className="modal-dialog modal-lg">
+                            <div className="modal-header">
 
-                <div className="modal-content">
+                                <h5 className="modal-title">
 
-                    <form onSubmit={handleSubmit}>
-
-                        <div className="modal-header">
-
-                            <h5 className="modal-title">
-
-                                {
-                                    productId
+                                    {productId
                                         ? "Edit Product"
-                                        : "Add Product"
-                                }
+                                        : "Add Product"}
 
-                            </h5>
+                                </h5>
 
-                            <button
-                                type="button"
-                                className="btn-close"
-                                data-bs-dismiss="modal"
-                            ></button>
+                                <button
+                                    type="button"
+                                    className="btn-close"
+                                    data-bs-dismiss="modal"
+                                ></button>
 
-                        </div>
+                            </div>
 
-                        <div className="modal-body">
+                            <div className="modal-body">
 
-                            <div className="row">
+                                <div className="row">
 
-                                <div className="col-md-6 mb-3">
+                                    <div className="col-md-6 mb-3">
 
-                                    <label className="form-label">
-                                        Product Name
-                                    </label>
+                                        <label className="form-label">
+                                            Product Name
+                                        </label>
 
-                                    <input
-                                        type="text"
-                                        className="form-control"
-                                        name="productName"
-                                        value={formData.productName}
-                                        onChange={handleChange}
-                                    />
+                                        <input
+                                            type="text"
+                                            className="form-control"
+                                            name="productName"
+                                            value={formData.productName}
+                                            onChange={handleChange} />
 
-                                </div>
+                                    </div>
 
-                                <div className="col-md-6 mb-3">
+                                    <div className="col-md-6 mb-3">
 
-                                    <label className="form-label">
-                                        Product Code
-                                    </label>
+                                        <label className="form-label">
+                                            Product Code
+                                        </label>
 
-                                    <input
-                                        type="text"
-                                        className="form-control"
-                                        name="productCode"
-                                        value={formData.productCode}
-                                        onChange={handleChange}
-                                    />
+                                        <input
+                                            type="text"
+                                            className="form-control"
+                                            name="productCode"
+                                            value={formData.productCode}
+                                            onChange={handleChange} />
 
-                                </div>
+                                    </div>
 
-                                <div className="col-md-6 mb-3">
+                                    <div className="col-md-6 mb-3">
 
-                                    <label className="form-label">
-                                        Barcode
-                                    </label>
+                                        <label className="form-label">
+                                            Barcode
+                                        </label>
 
-                                    <input
-                                        type="text"
-                                        className="form-control"
-                                        name="barcode"
-                                        value={formData.barcode}
-                                        onChange={handleChange}
-                                    />
+                                        <input
+                                            type="text"
+                                            className="form-control"
+                                            name="barcode"
+                                            value={formData.barcode}
+                                            onChange={handleChange} />
 
-                                </div>
+                                    </div>
 
-                                <div className="col-md-6 mb-3">
+                                    <div className="col-md-6 mb-3">
 
-                                    <label className="form-label">
-                                        Brand
-                                    </label>
+                                        <label className="form-label">
+                                            Brand
+                                        </label>
 
-                                    <input
-                                        type="text"
-                                        className="form-control"
-                                        name="brand"
-                                        value={formData.brand}
-                                        onChange={handleChange}
-                                    />
+                                        <input
+                                            type="text"
+                                            className="form-control"
+                                            name="brand"
+                                            value={formData.brand}
+                                            onChange={handleChange} />
 
-                                </div>
+                                    </div>
 
-                                <div className="col-md-6 mb-3">
+                                    <div className="col-md-6 mb-3">
 
-                                    <label className="form-label">
-                                        Category
-                                    </label>
+                                        <label className="form-label">
+                                            Category
+                                        </label>
 
-                                    <select
-                                        className="form-select"
-                                        name="category"
-                                        value={formData.category}
-                                        onChange={handleChange}
-                                    >
+                                        <select
+                                            className="form-select"
+                                            name="category"
+                                            value={formData.category}
+                                            onChange={handleChange}
+                                        >
 
-                                        <option value="">
-                                            Select Category
-                                        </option>
+                                            <option value="">
+                                                Select Category
+                                            </option>
 
-                                        {
-                                            categories.map(category => (
+                                            {categories.map(category => (
 
                                                 <option
                                                     key={category._id}
@@ -600,128 +577,120 @@ const Product = () => {
                                                     {category.categoryName}
                                                 </option>
 
-                                            ))
-                                        }
+                                            ))}
 
-                                    </select>
+                                        </select>
 
-                                </div>
+                                    </div>
 
-                                <div className="col-md-6 mb-3">
+                                    <div className="col-md-6 mb-3">
 
-                                    <label className="form-label">
-                                        Unit
-                                    </label>
+                                        <label className="form-label">
+                                            Unit
+                                        </label>
 
-                                    <input
-                                        type="text"
-                                        className="form-control"
-                                        name="unit"
-                                        value={formData.unit}
-                                        onChange={handleChange}
-                                    />
+                                        <input
+                                            type="text"
+                                            className="form-control"
+                                            name="unit"
+                                            value={formData.unit}
+                                            onChange={handleChange} />
 
-                                </div>
+                                    </div>
 
-                                <div className="col-md-6 mb-3">
+                                    <div className="col-md-6 mb-3">
 
-                                    <label className="form-label">
-                                        Purchase Price
-                                    </label>
+                                        <label className="form-label">
+                                            Purchase Price
+                                        </label>
 
-                                    <input
-                                        type="number"
-                                        className="form-control"
-                                        name="purchasePrice"
-                                        value={formData.purchasePrice}
-                                        onChange={handleChange}
-                                    />
+                                        <input
+                                            type="number"
+                                            className="form-control"
+                                            name="purchasePrice"
+                                            value={formData.purchasePrice}
+                                            onChange={handleChange} />
 
-                                </div>
+                                    </div>
 
-                                <div className="col-md-6 mb-3">
+                                    <div className="col-md-6 mb-3">
 
-                                    <label className="form-label">
-                                        Selling Price
-                                    </label>
+                                        <label className="form-label">
+                                            Selling Price
+                                        </label>
 
-                                    <input
-                                        type="number"
-                                        className="form-control"
-                                        name="sellingPrice"
-                                        value={formData.sellingPrice}
-                                        onChange={handleChange}
-                                    />
+                                        <input
+                                            type="number"
+                                            className="form-control"
+                                            name="sellingPrice"
+                                            value={formData.sellingPrice}
+                                            onChange={handleChange} />
 
-                                </div>
+                                    </div>
 
-                                <div className="col-md-6 mb-3">
+                                    <div className="col-md-6 mb-3">
 
-                                    <label className="form-label">
-                                        Stock
-                                    </label>
+                                        <label className="form-label">
+                                            Stock
+                                        </label>
 
-                                    <input
-                                        type="number"
-                                        className="form-control"
-                                        name="stock"
-                                        value={formData.stock}
-                                        onChange={handleChange}
-                                    />
+                                        <input
+                                            type="number"
+                                            className="form-control"
+                                            name="stock"
+                                            value={formData.stock}
+                                            onChange={handleChange} />
 
-                                </div>
+                                    </div>
 
-                                <div className="col-md-6 mb-3">
+                                    <div className="col-md-6 mb-3">
 
-                                    <label className="form-label">
-                                        Minimum Stock
-                                    </label>
+                                        <label className="form-label">
+                                            Minimum Stock
+                                        </label>
 
-                                    <input
-                                        type="number"
-                                        className="form-control"
-                                        name="minimumStock"
-                                        value={formData.minimumStock}
-                                        onChange={handleChange}
-                                    />
+                                        <input
+                                            type="number"
+                                            className="form-control"
+                                            name="minimumStock"
+                                            value={formData.minimumStock}
+                                            onChange={handleChange} />
 
-                                </div>
+                                    </div>
 
-                                <div className="col-md-12 mb-3">
+                                    <div className="col-md-12 mb-3">
 
-                                    <label className="form-label">
-                                        Description
-                                    </label>
+                                        <label className="form-label">
+                                            Description
+                                        </label>
 
-                                    <textarea
-                                        className="form-control"
-                                        rows="3"
-                                        name="description"
-                                        value={formData.description}
-                                        onChange={handleChange}
-                                    ></textarea>
+                                        <textarea
+                                            className="form-control"
+                                            rows="3"
+                                            name="description"
+                                            value={formData.description}
+                                            onChange={handleChange}
+                                        ></textarea>
 
-                                </div>
+                                    </div>
 
-                                <div className="col-md-6 mb-3">
+                                    <div className="col-md-6 mb-3">
 
-                                    <label className="form-label">
-                                        Product Image
-                                    </label>
+                                        <label className="form-label">
+                                            Product Image
+                                        </label>
 
-                                    <input
-                                        type="file"
-                                        className="form-control"
-                                        accept="image/*"
-                                        onChange={handleImage}
-                                    />
+                                        <input
+                                            type="file"
+                                            className="form-control"
+                                            accept="image/*"
+                                            onChange={handleImage} />
 
-                                </div>
+                                    </div>
 
-                                <div className="col-md-6 mb-3">
+                                    <div className="col-md-6 mb-3">
 
-                                    {
-                                        preview && (
+                                        {preview && (
 
                                             <img
                                                 src={preview}
@@ -731,51 +700,47 @@ const Product = () => {
                                                 className="img-thumbnail"
                                                 style={{
                                                     objectFit: "cover"
-                                                }}
-                                            />
+                                                }} />
 
-                                        )
-                                    }
+                                        )}
+
+                                    </div>
 
                                 </div>
 
                             </div>
 
-                        </div>
+                            <div className="modal-footer">
 
-                        <div className="modal-footer">
+                                <button
+                                    type="button"
+                                    className="btn btn-secondary"
+                                    data-bs-dismiss="modal"
+                                    id="closeProductModal"
+                                >
+                                    Close
+                                </button>
 
-                            <button
-                                type="button"
-                                className="btn btn-secondary"
-                                data-bs-dismiss="modal"
-                                id="closeProductModal"
-                            >
-                                Close
-                            </button>
-
-                            <button
-                                type="submit"
-                                className="btn btn-primary"
-                            >
-                                {
-                                    productId
+                                <button
+                                    type="submit"
+                                    className="btn btn-primary"
+                                >
+                                    {productId
                                         ? "Update Product"
-                                        : "Save Product"
-                                }
-                            </button>
+                                        : "Save Product"}
+                                </button>
 
-                        </div>
+                            </div>
 
-                    </form>
+                        </form>
+
+                    </div>
 
                 </div>
 
-            </div>
+            </div></>
 
-        </div>
 
-    </MainLayout>
 
 );
 

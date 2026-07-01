@@ -5,27 +5,34 @@ import Sale from "../models/Sale.js";
 export const getDailySalesReport = async (req, res) => {
     try {
 
-        const date = req.query.date || new Date();
-
-        const startDate = new Date(date);
-        startDate.setHours(0, 0, 0, 0);
-
-        const endDate = new Date(date);
-        endDate.setHours(23, 59, 59, 999);
-
-        const sales = await Sale.find({
-            saleDate: {
-                $gte: startDate,
-                $lte: endDate
+        const report = await Sale.aggregate([
+            {
+                $group: {
+                    _id: {
+                        year: { $year: "$saleDate" },
+                        month: { $month: "$saleDate" },
+                        day: { $dayOfMonth: "$saleDate" }
+                    },
+                    totalSales: {
+                        $sum: "$totalAmount"
+                    },
+                    totalInvoices: {
+                        $sum: 1
+                    }
+                }
+            },
+            {
+                $sort: {
+                    "_id.year": -1,
+                    "_id.month": -1,
+                    "_id.day": -1
+                }
             }
-        })
-        .populate("customer", "customerName")
-        .populate("products.product", "productName");
+        ]);
 
         res.status(200).json({
             success: true,
-            count: sales.length,
-            data: sales
+            data: report
         });
 
     } catch (error) {
@@ -164,6 +171,24 @@ export const getTopSellingProducts = async (req, res) => {
                     totalSold: {
                         $sum: "$products.quantity"
                     }
+                }
+            },
+            {
+                $lookup: {
+                    from: "products",
+                    localField: "_id",
+                    foreignField: "_id",
+                    as: "product"
+                }
+            },
+            {
+                $unwind: "$product"
+            },
+            {
+                $project: {
+                    _id: 0,
+                    productName: "$product.productName",
+                    totalSold: 1
                 }
             },
             {

@@ -1,17 +1,14 @@
 import User from "../models/User.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-
 export const register = async (req, res) => {
   try {
     const { name, email, password, phone } = req.body;
 
-    const exists = await User.findOne();
-
-    if (exists) {
+    if (!name || !email || !password || !phone) {
       return res.status(400).json({
         success: false,
-        message: "Admin already registered"
+        message: "All fields are required"
       });
     }
 
@@ -33,10 +30,32 @@ export const register = async (req, res) => {
       phone
     });
 
+    const token = jwt.sign(
+      {
+        id: user._id
+      },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: "1d"
+      }
+    );
+
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax"
+    });
+
     res.status(201).json({
       success: true,
       message: "Registration successful",
-      user
+      token,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        phone: user.phone
+      }
     });
   } catch (error) {
     res.status(500).json({
@@ -45,7 +64,6 @@ export const register = async (req, res) => {
     });
   }
 };
-
 export const login = async (req, res) => {
   try {
     const { email, password } = req.body;

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import MainLayout from "../../layouts/MainLayout";
-import api from "../../api";
+import MainLayout from "../layouts/MainLayout"
+import api from "../api/api";
 import toast from "react-hot-toast";
 
 const Category = () => {
@@ -130,34 +130,29 @@ const Category = () => {
 
     return (
 
-        <MainLayout>
+     
 
-            <div className="d-flex justify-content-between align-items-center mb-3">
+            <><div className="d-flex justify-content-between align-items-center mb-3">
 
-                <h3>Categories</h3>
+            <h3>Categories</h3>
 
-                <button
-                    className="btn btn-primary"
-                    data-bs-toggle="modal"
-                    data-bs-target="#categoryModal"
-                    onClick={()=>{
-                        setCategoryId("");
-                        setCategoryName("");
-                    }}
-                >
-                    Add Category
-                </button>
+            <button
+                className="btn btn-primary"
+                data-bs-toggle="modal"
+                data-bs-target="#categoryModal"
+                onClick={() => {
+                    setCategoryId("");
+                    setCategoryName("");
+                } }
+            >
+                Add Category
+            </button>
 
-            </div>
-
-            <input
+        </div><input
                 className="form-control mb-3"
                 placeholder="Search Category"
                 value={search}
-                onChange={(e)=>setSearch(e.target.value)}
-            />
-
-            <table className="table table-bordered">
+                onChange={(e) => setSearch(e.target.value)} /><table className="table table-bordered">
 
                 <thead>
 
@@ -175,8 +170,7 @@ const Category = () => {
 
                 <tbody>
 
-                    {
-                        loading ?
+                    {loading ?
 
                         <tr>
 
@@ -188,11 +182,11 @@ const Category = () => {
 
                         :
 
-                        categories.map((item,index)=>(
+                        categories.map((item, index) => (
 
                             <tr key={item._id}>
 
-                                <td>{index+1}</td>
+                                <td>{index + 1}</td>
 
                                 <td>{item.categoryName}</td>
 
@@ -202,14 +196,14 @@ const Category = () => {
                                         className="btn btn-warning btn-sm me-2"
                                         data-bs-toggle="modal"
                                         data-bs-target="#categoryModal"
-                                        onClick={()=>handleEdit(item)}
+                                        onClick={() => handleEdit(item)}
                                     >
                                         Edit
                                     </button>
 
                                     <button
                                         className="btn btn-danger btn-sm"
-                                        onClick={()=>handleDelete(item._id)}
+                                        onClick={() => handleDelete(item._id)}
                                     >
                                         Delete
                                     </button>
@@ -218,19 +212,16 @@ const Category = () => {
 
                             </tr>
 
-                        ))
-                    }
+                        ))}
 
                 </tbody>
 
-            </table>
-
-            <div className="d-flex justify-content-center">
+            </table><div className="d-flex justify-content-center">
 
                 <button
                     className="btn btn-secondary me-2"
-                    disabled={page===1}
-                    onClick={()=>setPage(page-1)}
+                    disabled={page === 1}
+                    onClick={() => setPage(page - 1)}
                 >
                     Previous
                 </button>
@@ -241,15 +232,13 @@ const Category = () => {
 
                 <button
                     className="btn btn-secondary ms-2"
-                    disabled={page===totalPages}
-                    onClick={()=>setPage(page+1)}
+                    disabled={page === totalPages}
+                    onClick={() => setPage(page + 1)}
                 >
                     Next
                 </button>
 
-            </div>
-
-            <div
+            </div><div
                 className="modal fade"
                 id="categoryModal"
             >
@@ -263,13 +252,11 @@ const Category = () => {
                             <div className="modal-header">
 
                                 <h5>
-                                    {
-                                        categoryId
+                                    {categoryId
                                         ?
                                         "Edit Category"
                                         :
-                                        "Add Category"
-                                    }
+                                        "Add Category"}
                                 </h5>
 
                             </div>
@@ -280,8 +267,7 @@ const Category = () => {
                                     className="form-control"
                                     placeholder="Category Name"
                                     value={categoryName}
-                                    onChange={(e)=>setCategoryName(e.target.value)}
-                                />
+                                    onChange={(e) => setCategoryName(e.target.value)} />
 
                             </div>
 
@@ -310,9 +296,8 @@ const Category = () => {
 
                 </div>
 
-            </div>
+            </div></>
 
-        </MainLayout>
 
     );
 
